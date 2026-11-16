@@ -13,3 +13,6 @@
 	path = meta-openembedded
 	url = https://git.openembedded.org/meta-openembedded
 	branch = kirkstone
+[submodule "meta-qt5"]
+	path = meta-qt5
+	url = https://github.com/meta-qt5/meta-qt5.git

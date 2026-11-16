@@ -53,6 +53,7 @@ check_and_add_layer "meta-raspberrypi" "../meta-raspberrypi"
 check_and_add_layer "meta-oe" "../meta-openembedded/meta-oe"
 check_and_add_layer "meta-python" "../meta-openembedded/meta-python"
 check_and_add_layer "meta-networking" "../meta-openembedded/meta-networking"
+check_and_add_layer "meta-qt5" "../meta-qt5"
 
 set -e
 bitbake core-image-aesd

@@ -1,6 +1,9 @@
 inherit core-image
 #CORE_IMAGE_EXTRA_INSTALL += "aesd-assignments"
 #CORE_IMAGE_EXTRA_INSTALL += "openssh"
+# RUST_USE_LLVM = "1"
+BB_NUMBER_THREADS = "4"
+PARALLEL_MAKE = "-j 4"
 CORE_IMAGE_EXTRA_INSTALL += " \
     openssh \
     wayland \
@@ -8,11 +11,12 @@ CORE_IMAGE_EXTRA_INSTALL += " \
     weston-init \
     qtbase \
     qtbase-plugins \
-    qtbase-examples \
+    qtwayland \
     picocom \
     linux-firmware-bcm43430 \
     wpa-supplicant \
     iw \
+    qt5everywheredemo \
 "
 inherit extrausers
 # See https://docs.yoctoproject.org/singleindex.html#extrausers-bbclass
