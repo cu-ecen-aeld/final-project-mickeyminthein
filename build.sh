@@ -10,19 +10,22 @@
 source poky/oe-init-build-env
 
 # CONFLINE="MACHINE = \"qemuarm64\""
-CONFLINE="MACHINE = \"raspberrypi3-64\""
 
-cat conf/local.conf | grep "${CONFLINE}" > /dev/null
-local_conf_info=$?
+check_and_add_localconf() {
+    local conf_var=$1
 
-if [ $local_conf_info -ne 0 ];then
-	echo "Append ${CONFLINE} in the local.conf file"
-	echo ${CONFLINE} >> conf/local.conf
-	
-else
-	echo "${CONFLINE} already exists in the local.conf file"
-fi
+    if ! grep -Fqx "$conf_var" conf/local.conf; then
+        echo "Append ${conf_var} in the local.conf file"
+        echo "$conf_var" >> conf/local.conf
+    else
+        echo "${conf_var} already exists in the local.conf file"
+    fi
+}
 
+check_and_add_localconf 'MACHINE = "raspberrypi3-64"'
+check_and_add_localconf 'BB_NUMBER_THREADS = "8"'
+check_and_add_localconf 'PARALLEL_MAKE = "-j 8"'
+check_and_add_localconf 'EXTRA_IMAGE_FEATURES += "debug-tweaks"'
 
 # bitbake-layers show-layers | grep "meta-aesd" > /dev/null
 # layer_info=$?
